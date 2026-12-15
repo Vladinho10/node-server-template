@@ -57,7 +57,7 @@
     "jiti": "^2.6.1",
     "jsonwebtoken": "^9.0.3",
     "log4js": "^6.9.1",
-    "mongoose": "9.0.1",
+    "mongoose": "9.12.2",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
     "nodemailer": "^10.1.4",
