@@ -41,7 +41,12 @@ export class UserCtrl {
         return;
     }
     static async putOne(req: Request, res: Response) {
-        const user = await UserSrv.updateOne(req.params._id, req.body); // change data
+        const { _id } = req.params;
+        if (!_id) {
+            return res.status(httpStatus.BAD_REQUEST).send({ errors: [{ message: 'id is required' }] });
+        }
+
+        const user = await UserSrv.updateOne(_id as string, req.body); // change data
 
         if (user) {
             res.status(httpStatus.ACCEPTED).send({ data: user });
@@ -61,7 +66,12 @@ export class UserCtrl {
     }
 
     static async removeOne(req: Request, res: Response) {
-        const isDeleted = await UserSrv.deleteOne(req.params._id);
+        const { _id } = req.params;
+        if (!_id) {
+            return res.status(httpStatus.BAD_REQUEST).send({ errors: [{ message: 'id is required' }] });
+        }
+
+        const isDeleted = await UserSrv.deleteOne(_id as string);
 
         if (isDeleted) {
             res.status(httpStatus.ACCEPTED).send();
